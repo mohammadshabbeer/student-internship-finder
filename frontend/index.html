@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternMatch - Your Next Big Internship</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    /* Home Page Specific Styles */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,70,229,0.1) 0%, rgba(255,255,255,0) 70%);
+      top: -100px;
+      right: -100px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .hero-image {
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-image img {
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Features Section */
+    .features {
+      background: white;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      padding: 2.5rem;
+      border-radius: 20px;
+      background: var(--bg-main);
+      transition: var(--transition);
+      border: 1px solid var(--border);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+      background: white;
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+    }
+
+    /* Steps Section */
+    .steps {
+      background: #f1f5f9;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .step-item:hover {
+      transform: translateX(10px);
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--primary);
+    }
+
+    .step-num {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        margin-top: 4rem;
+      }
+      .hero-text p {
+        margin: 0 auto 2rem;
+      }
+      .hero-btns {
+        justify-content: center;
+      }
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        Intern<span>Match</span>
+      </a>
+      
+      <!-- Mobile toggle button -->
+      <button class="mobile-menu-btn" aria-label="Toggle menu">&#9776;</button>
+
+      <div class="nav-content nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="about.html">About</a>
+        <a href="help.html">Help</a>
+      </div>
+
+      <div class="nav-content nav-auth">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="hero-text fade-in">
+        <h1>Kickstart Your Career <span>Today</span></h1>
+        <p>Discover perfectly matched internships and entry-level jobs based on your exact technical skills. No more endless searching.</p>
+        <div class="hero-btns">
+          <a href="jobs.html" class="btn btn-primary">Start Matching</a>
+          <a href="about.html" class="btn btn-outline" style="border:none;">Learn More &rarr;</a>
+        </div>
+      </div>
+      <div class="hero-image fade-in" style="animation-delay: 0.2s;">
+        <!-- Placeholder high quality image from unsplash -->
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students collaborating">
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="section features">
+    <div class="container">
+      <h2 class="section-title">Why Choose InternMatch?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Skill-Based Matching</h3>
+          <p>Simply enter your tech stack—like HTML, React, or Python—and instantly see jobs looking for your specific skills.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h3>Verified Opportunities</h3>
+          <p>Every internship and job listing is vetted to ensure it offers real value, whether it's paid, unpaid, remote, or local.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>Student Friendly</h3>
+          <p>Built for final year students and fresh graduates. We filter out the noise so you can focus on landing your first role.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section steps">
+    <div class="container">
+      <h2 class="section-title text-center">How It Works</h2>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Sign Up & Build Profile</h3>
+            <p>Create a free account and list your current technical skills, preferred work modality, and availability.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Find Your Match</h3>
+            <p>Our algorithm instantly filters thousands of listings to show you the ones that perfectly match what you know.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Apply Seamlessly</h3>
+            <p>Apply directly through the platform with a single click once your profile is set up. Get hired faster!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: var(--primary); color: white; text-align: center;">
+    <div class="container">
+      <h2 class="section-title" style="color: white; margin-bottom: 1.5rem;">Ready to Land Your Dream Internship?</h2>
+      <p style="font-size: 1.25rem; margin-bottom: 2rem; color: #e0e7ff; max-width: 600px; margin-left: auto; margin-right: auto;">Join thousands of students who have kickstarted their careers using our platform.</p>
+      <a href="signup.html" class="btn btn-primary" style="background: white; color: var(--primary); box-shadow: none;">Create Free Account</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <a href="index.html" class="nav-brand" style="margin-bottom: 1rem; display: inline-flex;">
+            Intern<span>Match</span>
+          </a>
+          <p>Connecting students with the best internships and entry-level jobs based on their technical skills.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="help.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>hello@internmatch.com</p>
+          <p>+1 (555) 123-4567</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 InternMatch. Final Year Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

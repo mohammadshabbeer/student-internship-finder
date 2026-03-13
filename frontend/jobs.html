@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternMatch - Find Jobs</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    body {
+      background-color: var(--bg-main);
+    }
+    
+    .jobs-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 8rem 0 4rem;
+      text-align: center;
+    }
+
+    .jobs-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .jobs-header p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .search-container {
+      max-width: 800px;
+      margin: -2.5rem auto 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input-group {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-input-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .search-btn {
+      align-self: flex-end;
+      padding: 1rem 2rem;
+      height: 52px;
+    }
+
+    /* Jobs Layout */
+    .jobs-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      padding-bottom: 5rem;
+    }
+
+    @media (max-width: 900px) {
+      .jobs-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Filters Box (Sidebar) */
+    .filters-box {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow-sm);
+      height: fit-content;
+    }
+
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-group h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* Job Grid */
+    .jobs-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .job-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .job-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .job-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .job-content {
+      flex: 1;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-title {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .job-company {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .job-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+
+    .badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-type { background: #e0e7ff; color: var(--primary); }
+    .badge-remote { background: #dcfce7; color: #16a34a; }
+    .badge-paid { background: #fef08a; color: #ca8a04; }
+
+    .job-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .job-skills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tag {
+      background: var(--bg-main);
+      color: var(--text-main);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+    }
+
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 600px) {
+      .job-card {
+        flex-direction: column;
+      }
+      .job-header {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .job-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        Intern<span>Match</span>
+      </a>
+      
+      <button class="mobile-menu-btn" aria-label="Toggle menu">&#9776;</button>
+
+      <div class="nav-content nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html" class="active">Find Jobs</a>
+        <a href="about.html">About</a>
+        <a href="help.html">Help</a>
+      </div>
+
+      <div class="nav-content nav-auth">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="jobs-header fade-in">
+    <div class="container">
+      <h1>Find Your Perfect Role</h1>
+      <p>Enter your unique technical skills and we'll match you with the best internships and entry-level jobs.</p>
+    </div>
+  </header>
+
+  <!-- Search Section -->
+  <div class="container fade-in" style="animation-delay: 0.2s;">
+    <div class="search-container">
+      <form class="search-form" id="searchForm">
+        <div class="search-input-group">
+          <label for="skillsInput">Your Technical Skills (comma separated)</label>
+          <input type="text" id="skillsInput" class="search-input" placeholder="e.g. HTML, CSS, React, Python" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">Find Matches</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="jobs-layout fade-in" style="animation-delay: 0.4s;">
+      
+      <!-- Filters Sidebar (Visual only for now, can be wired up later) -->
+      <aside class="filters-box">
+        <h3 class="mb-3">Filters</h3>
+        
+        <div class="filter-group">
+          <h4>Job Type</h4>
+          <label class="filter-label"><input type="checkbox" checked> Internship</label>
+          <label class="filter-label"><input type="checkbox" checked> Full-time Job</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Work Modality</h4>
+          <label class="filter-label"><input type="checkbox" checked> Remote</label>
+          <label class="filter-label"><input type="checkbox" checked> Local/On-site</label>
+          <label class="filter-label"><input type="checkbox" checked> Hybrid</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Compensation</h4>
+          <label class="filter-label"><input type="checkbox" checked> Paid</label>
+          <label class="filter-label"><input type="checkbox" checked> Unpaid / Academic</label>
+        </div>
+        
+        <button class="btn btn-outline" style="width: 100%;" onclick="renderJobs(jobListings)">Reset Filters</button>
+      </aside>
+
+      <!-- Jobs Grid -->
+      <main>
+        <div class="mb-3" style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="font-size: 1.5rem;">Recommended for You</h2>
+          <span id="jobCount" class="text-muted">Showing 0 jobs</span>
+        </div>
+        
+        <div id="jobsContainer" class="jobs-container">
+          <!-- Jobs will be rendered here by JavaScript -->
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <a href="index.html" class="nav-brand" style="margin-bottom: 1rem; display: inline-flex;">
+            Intern<span>Match</span>
+          </a>
+          <p>Connecting students with the best internships and entry-level jobs based on their technical skills.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="help.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>hello@internmatch.com</p>
+          <p>+1 (555) 123-4567</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 InternMatch. Final Year Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('searchForm');
+      const input = document.getElementById('skillsInput');
+      const container = document.getElementById('jobsContainer');
+      const countEl = document.getElementById('jobCount');
+
+      // Add functionality to render jobs based on data from data.js
+      window.renderJobs = function(jobs) {
+        container.innerHTML = '';
+        countEl.textContent = `Showing ${jobs.length} jobs`;
+
+        if (jobs.length === 0) {
+          container.innerHTML = `
+            <div class="no-results">
+              <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem;">No matches found 😕</h3>
+              <p class="text-muted">Try entering different skills or adjusting your spelling.</p>
+            </div>
+          `;
+          return;
+        }
+
+        jobs.forEach(job => {
+          // Badges generator
+          let badgesHTML = `<span class="badge badge-type">${job.type}</span>`;
+          
+          if (job.workModality.toLowerCase() === 'remote') {
+            badgesHTML += `<span class="badge badge-remote">🌎 Remote</span>`;
+          } else {
+            badgesHTML += `<span class="badge badge-remote" style="background: #e2e8f0; color: #475569;">📍 ${job.workModality}</span>`;
+          }
+
+          if (job.compensation.toLowerCase().includes('paid')) {
+            badgesHTML += `<span class="badge badge-paid">💰 Paid</span>`;
+          } else {
+            badgesHTML += `<span class="badge badge-paid" style="background: #f1f5f9; color: #64748b;">🎓 Academic Credit</span>`;
+          }
+
+          // Skills tags
+          const skillsHTML = job.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+
+          // Job Card HTML
+          const card = document.createElement('div');
+          card.className = 'job-card';
+          card.innerHTML = `
+            <img src="${job.logo}" alt="${job.company} logo" class="job-logo">
+            <div class="job-content">
+              <div class="job-header">
+                <div>
+                  <h3 class="job-title">${job.title}</h3>
+                  <div class="job-company">${job.company} &bull; ${job.location}</div>
+                </div>
+                <button class="btn btn-primary" onclick="alert('Application submitted for ${job.title} at ${job.company}!')">Apply Now</button>
+              </div>
+              
+              <div class="job-badges">
+                ${badgesHTML}
+                <span style="font-size: 0.85rem; color: #64748b; margin-left: 0.5rem; align-self: center;">Duration: ${job.duration}</span>
+              </div>
+              
+              <p class="job-desc">${job.description}</p>
+              
+              <div style="margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Required Skills:</div>
+              <div class="job-skills">
+                ${skillsHTML}
+              </div>
+              
+              <div class="job-footer">
+                <span>Compensation Info: ${job.compensation}</span>
+                <span>Posted ${job.postedAt}</span>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      };
+
+      // Initial Render (all jobs)
+      renderJobs(jobListings);
+
+      // Handle Search Form Submit
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userInput = input.value;
+        const filteredJobs = getJobsBySkills(userInput);
+        renderJobs(filteredJobs);
+      });
+    });
+  </script>
+</body>
+</html>

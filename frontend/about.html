@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternMatch - About Us</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 8rem 0 4rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .about-content {
+      padding: 5rem 0;
+    }
+
+    .mission-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    .mission-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+    }
+    
+    .mission-text h2 span {
+      color: var(--primary);
+    }
+
+    .mission-text p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-image img {
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .team-section {
+      text-align: center;
+    }
+
+    .team-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 1px solid var(--border);
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      object-fit: cover;
+      background: var(--bg-main);
+    }
+
+    .team-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-card p {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .team-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .mission-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        Intern<span>Match</span>
+      </a>
+      
+      <button class="mobile-menu-btn" aria-label="Toggle menu">&#9776;</button>
+
+      <div class="nav-content nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="about.html" class="active">About</a>
+        <a href="help.html">Help</a>
+      </div>
+
+      <div class="nav-content nav-auth">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header fade-in">
+    <div class="container">
+      <h1>About Us</h1>
+      <p>We are a dedicated team of students building a platform to help other students launch their careers.</p>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="container about-content pb-5">
+    
+    <div class="mission-section fade-in" style="animation-delay: 0.2s;">
+      <div class="mission-text">
+        <h2>Our <span>Mission</span></h2>
+        <p>Finding the first internship or job is notoriously difficult. As final year computer science students, we experienced this frustration firsthand. The endless search to find roles that matched our specific technical skills felt overwhelming.</p>
+        <p>That's why we created InternMatch. Our algorithm eliminates the noise by explicitly matching a student's tech stack with an employer's requirements. We aim to bridge the gap between academic learning and industry opportunities.</p>
+      </div>
+      <div class="mission-image">
+        <!-- Placeholder high quality image from unsplash -->
+        <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team working">
+      </div>
+    </div>
+
+    <div class="team-section fade-in" style="animation-delay: 0.4s;">
+      <h2>Meet the Developers</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://ui-avatars.com/api/?name=Alice+Dev&background=random&size=120" alt="Team Member" class="team-avatar">
+          <h3>Alice Dev</h3>
+          <p>Lead Frontend</p>
+          <div class="team-desc">Passionate about UI/UX and creating seamless user experiences.</div>
+        </div>
+        <div class="team-card">
+          <img src="https://ui-avatars.com/api/?name=Bob+Coder&background=random&size=120" alt="Team Member" class="team-avatar">
+          <h3>Bob Coder</h3>
+          <p>Backend Architect</p>
+          <div class="team-desc">Focused on scalable databases and fast search algorithms.</div>
+        </div>
+        <div class="team-card">
+          <img src="https://ui-avatars.com/api/?name=Charlie+Design&background=random&size=120" alt="Team Member" class="team-avatar">
+          <h3>Charlie Design</h3>
+          <p>Product Manager</p>
+          <div class="team-desc">Ensuring our platform perfectly fits student needs.</div>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <a href="index.html" class="nav-brand" style="margin-bottom: 1rem; display: inline-flex;">
+            Intern<span>Match</span>
+          </a>
+          <p>Connecting students with the best internships and entry-level jobs based on their technical skills.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="help.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>hello@internmatch.com</p>
+          <p>+1 (555) 123-4567</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 InternMatch. Final Year Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

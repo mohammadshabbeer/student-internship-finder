@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternMatch - Help & FAQ</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 8rem 0 4rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .help-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4rem;
+      padding: 5rem 0;
+    }
+
+    @media (max-width: 900px) {
+      .help-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .faq-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .faq-question {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .faq-answer {
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Contact Form Sidebar */
+    .contact-box {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: var(--transition);
+      background-color: #f8fafc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      background-color: white;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        Intern<span>Match</span>
+      </a>
+      
+      <button class="mobile-menu-btn" aria-label="Toggle menu">&#9776;</button>
+
+      <div class="nav-content nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="about.html">About</a>
+        <a href="help.html" class="active">Help</a>
+      </div>
+
+      <div class="nav-content nav-auth">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header fade-in">
+    <div class="container">
+      <h1>How can we help?</h1>
+      <p>Find answers to common questions or reach out to our team directly.</p>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="container help-content">
+    
+    <!-- FAQ List -->
+    <div class="faq-section fade-in" style="animation-delay: 0.2s;">
+      <h2>Frequently Asked Questions</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question">How does the skill matching work?</div>
+        <div class="faq-answer">
+          Our platform scans your listed technical skills (like React, Node.js, Python) and automatically cross-references them against all active job postings. The system ensures you only see opportunities where you meet at least one required core skill.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Are all internships paid?</div>
+        <div class="faq-answer">
+          No. We list both paid internships and unpaid internships (often taken for academic credit). You can easily filter postings by compensation type on the Jobs page to find exactly what you're looking for.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Can I apply directly through InternMatch?</div>
+        <div class="faq-answer">
+          Yes! Once you have completed your profile, you can utilize our "One-Click Apply" feature to instantly send your profile and resume to companies without having to fill out lengthy external forms.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Who can sign up for an account?</div>
+        <div class="faq-answer">
+          Anyone can sign up, but the platform is heavily optimized for university students, recent graduates, and individuals looking for entry-level tech roles.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">How often are new jobs posted?</div>
+        <div class="faq-answer">
+          New jobs and internships are aggregated and manually approved by our team every day. We ensure that listings are fresh and that closed roles are promptly removed.
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="fade-in" style="animation-delay: 0.4s;">
+      <aside class="contact-box">
+        <h3>Contact Support</h3>
+        <p class="text-muted mb-3" style="font-size: 0.95rem;">Still have questions? Send us a message and we'll get back to you within 24 hours.</p>
+        
+        <form onsubmit="event.preventDefault(); alert('Message sent successfully! Our team will contact you soon.'); this.reset();">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-control" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" required placeholder="you@university.edu">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-control" required placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        </form>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <a href="index.html" class="nav-brand" style="margin-bottom: 1rem; display: inline-flex;">
+            Intern<span>Match</span>
+          </a>
+          <p>Connecting students with the best internships and entry-level jobs based on their technical skills.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="help.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>hello@internmatch.com</p>
+          <p>+1 (555) 123-4567</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 InternMatch. Final Year Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
